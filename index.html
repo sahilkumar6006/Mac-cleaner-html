@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Cleaner: free up space on your Mac, with Undo</title>
+<meta name="description" content="Mac Cleaner moves leftover app files to the Trash, so you can put them back. For macOS 14 or later.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="#top"><img src="images/icon.png" alt="" width="32" height="32">Mac Cleaner</a>
+  <nav aria-label="Main"><a href="#safety">Safety</a><a href="#install">Install</a><a href="#questions">Questions</a></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1>Free up space on your Mac, with Undo</h1>
+    <p>Mac Cleaner finds leftover app files and moves them to the Trash. Change your mind and you can put them back.</p>
+    <a class="button" href="download/Mac-Cleaner-3.1.dmg" download>Download for Mac</a>
+    <p class="note">macOS 14 or later, Apple Silicon and Intel. <a href="#install">macOS asks you to approve it once</a>.</p>
+  </div>
+  <img class="shot" src="images/clean.png" width="720" height="820" alt="The Clean tab with sample data. 3.2 GB is ready to clean, with Visual Studio Code, Google Chrome and Homebrew ticked. Claude is locked because it is open.">
+</section>
+
+<section class="try" aria-labelledby="try-title">
+  <div class="intro">
+    <h2 id="try-title">Try a clean&#8209;up here</h2>
+    <p>This is a sample. It doesn't touch your Mac.</p>
+  </div>
+  <div class="demo" id="demo">
+    <div class="disk" id="disk" role="img"><span class="used"></span><span class="ready"></span><span class="bin"></span><span class="free"></span></div>
+    <div class="legend"><span><i class="used"></i><b id="l-used"></b> used</span><span><i class="ready"></i><b id="l-ready"></b> selected</span><span><i class="bin"></i><b id="l-bin"></b> in the Trash</span><span><i class="free"></i><b id="l-free"></b> free</span></div>
+    <div id="list" role="group" aria-label="Sample items"></div>
+    <div class="demo-bar"><p id="status" role="status"></p><div><button class="quiet" id="undo" hidden>Undo</button><button class="button" id="go"></button></div></div>
+  </div>
+  <noscript><p>Turn on JavaScript to use the sample.</p></noscript>
+</section>
+
+<section class="limits" id="safety" aria-labelledby="limits-title">
+  <h2 id="limits-title">What it cleans, and what it leaves alone</h2>
+  <div class="two">
+    <div>
+      <h3>Can be cleaned</h3>
+      <ul class="yes"><li>App and browser caches</li><li>Old log files</li><li>Caches from AI coding tools</li><li>Build files of app projects you add</li><li>Old setup files, if you let it look in Downloads</li></ul>
+      <p>Apps make these files again when they need them. The first start or build afterwards can be slower.</p>
+    </div>
+    <div>
+      <h3>Never offered</h3>
+      <ul class="no"><li>Your documents and photos</li><li>Your source code and signing keys</li><li>Apple's own system caches</li><li>AI memory, settings and logins</li></ul>
+      <p>If a cache folder also holds something personal, such as a PDF or a key file, the app locks that folder.</p>
+    </div>
+  </div>
+</section>
+
+<section class="locks" aria-labelledby="locks-title">
+  <div>
+    <h2 id="locks-title">Files in use stay locked</h2>
+    <p>If an app is open, its files are locked and the row tells you why. Everything is checked again just before it moves. If a check fails, nothing in that row is touched.</p>
+  </div>
+  <img src="images/locked.png" loading="lazy" width="676" height="151" alt="Close-up with sample data. Google Chrome and Visual Studio Code are locked because they are open. Example Notes is locked because it may hold a personal file, report.pdf.">
+</section>
+
+<section class="side" aria-labelledby="dev-title">
+  <img class="shot" src="images/projects.png" width="720" height="700" loading="lazy" alt="The Projects tab with sample data. shop-app is locked because Keep fast is on. old-travel-app has 6.2 GB of build files that can be cleaned.">
+  <div>
+    <h2 id="dev-title">Build apps? Clean one project at a time</h2>
+    <p>Add your projects folder and clean the build files of the one you've finished. Projects you worked on this week are kept fast, so their caches stay and nothing has to download again.</p>
+    <p>Finished APK and IPA files are always listed separately.</p>
+  </div>
+</section>
+
+<section class="side flip" aria-labelledby="perf-title">
+  <img class="shot" src="images/performance.png" width="720" height="760" loading="lazy" alt="The Performance tab with sample data. It says Your Mac is running well, with five-minute graphs for processor and memory and a list of the apps using the most memory.">
+  <div>
+    <h2 id="perf-title">See if your Mac is coping</h2>
+    <p>The Performance tab gives you a plain answer first. Below it, two graphs show the last five minutes, and a list shows which apps use the most memory.</p>
+  </div>
+</section>
+
+<section class="dark" aria-labelledby="close-title">
+  <div>
+    <h2 id="close-title">Close what's slowing it down</h2>
+    <p>Close Apps suggests heavy apps and says why. You choose which ones to close. Apps with unsaved work ask you first, because nothing is ever forced to quit.</p>
+  </div>
+  <img class="shot" src="images/close.png" width="720" height="632" loading="lazy" alt="The Close Apps tab in dark mode with sample data. Google Chrome and Visual Studio Code are suggested because they use a lot of memory.">
+</section>
+
+<section class="chats" aria-labelledby="chats-title">
+  <h2 id="chats-title">Your AI chats are your choice</h2>
+  <p>Old chats from Claude Code, Codex and Copilot can take up a lot of space. The app lists only chats you haven't used for a while, 30 days unless you change it. It never ticks them for you, and warns you that cleaned chats can't be reopened.</p>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-title">
+  <div class="intro">
+    <h2 id="install-title">Install it in a few minutes</h2>
+    <p>Apple hasn't checked this version, so macOS stops it the first time. Continue only if you trust where you got it.</p>
+  </div>
+  <ol>
+    <li><h3>Drag it to Applications</h3><p>Open the downloaded file, then drag Mac Cleaner onto the Applications folder.</p></li>
+    <li><h3>Open it once</h3><p>macOS says it could not verify Mac Cleaner. Click <b>Done</b>.</p></li>
+    <li><h3>Approve it</h3><p>Go to <b>System Settings</b>, then <b>Privacy &amp; Security</b>. Scroll down and click <b>Open Anyway</b>.</p></li>
+  </ol>
+  <div class="get">
+    <a class="button" href="download/Mac-Cleaner-3.1.dmg" download>Download for Mac</a>
+    <p class="note">Version 3.1, 3.0 MB. <a href="download/Mac-Cleaner-3.1.dmg.sha256">File checksum</a></p>
+  </div>
+</section>
+
+<section class="questions" id="questions" aria-labelledby="q-title">
+  <h2 id="q-title">Questions</h2>
+  <div>
+    <details><summary>Why is my free space the same after cleaning?</summary><p>Cleaned files are in the Trash and still take up space there. Empty the Trash to free it.</p></details>
+    <details><summary>How long can I undo?</summary><p>Until you clean again, close the app or empty the Trash. After you close the app, you can still drag items out of the Trash yourself.</p></details>
+    <details><summary>Does it send my data anywhere?</summary><p>No. The app has no network features. It keeps a small log on your Mac of what was moved or closed.</p></details>
+    <details><summary>I can't see Open Anyway. What now?</summary><p>Try to open Mac Cleaner again, then go straight back to Privacy &amp; Security. The button shows for about an hour after a blocked attempt. A Mac managed by a company may not allow it.</p></details>
+    <details><summary>How do I remove it?</summary><p>Quit Mac Cleaner and drag it from Applications to the Trash.</p></details>
+  </div>
+</section>
+</main>
+<footer><p>Mac Cleaner 3.1. App pictures show sample data.</p><p>Mac Cleaner is an independent app and isn't made or approved by Apple.</p></footer>
+<script>
+// A sample clean-up. All figures are examples, in GB.
+const total = 245.1, base = 155.2;
+const items = [
+  { name: "Google Chrome cache", note: "The app rebuilds this when needed", size: 2.1, on: true },
+  { name: "Visual Studio Code cache", note: "Chats, settings and logins stay", size: 0.6, on: true },
+  { name: "npm downloads", note: "Downloads again when needed", size: 1.8, on: false },
+  { name: "Claude cache", note: "Locked because Claude is open", size: 0.3, locked: true },
+];
+let step = "pick"; // pick, trashed, emptied
+const $ = id => document.getElementById(id);
+const gb = n => n.toFixed(1) + " GB";
+const sum = list => list.reduce((n, i) => n + i.size, 0);
+
+const boxes = items.map((item, n) => {
+  const row = document.createElement("label");
+  row.innerHTML = `<input type="checkbox" id="i${n}"><span>${item.name}</span><output for="i${n}">${gb(item.size)}</output><small>${item.note}</small>`;
+  const box = row.querySelector("input");
+  box.disabled = !!item.locked;
+  row.classList.toggle("locked", !!item.locked);
+  box.addEventListener("change", () => { item.on = box.checked; draw(); });
+  $("list").append(row);
+  return { row, box };
+});
+
+function draw() {
+  const picked = items.filter(i => i.on), size = sum(picked), all = base + sum(items);
+  const ready = step === "pick" ? size : 0, bin = step === "trashed" ? size : 0;
+  const used = all - size, free = total - used - ready - bin;
+  // The selected part is drawn at true scale, with a minimum width so it can be seen.
+  const width = n => n ? `max(8px, ${n / total * 100}%)` : "0";
+  const parts = $("disk").children;
+  [used, ready, bin].forEach((n, k) => parts[k].style.width = width(n));
+  $("l-used").textContent = gb(used); $("l-ready").textContent = gb(ready); $("l-bin").textContent = gb(bin); $("l-free").textContent = gb(free);
+  $("disk").setAttribute("aria-label", `Sample disk: ${gb(used)} used, ${gb(ready)} selected, ${gb(bin)} in the Trash, ${gb(free)} free`);
+  boxes.forEach(({ row, box }, n) => {
+    box.checked = !!items[n].on;
+    box.disabled = items[n].locked || step !== "pick";
+    row.classList.toggle("gone", step !== "pick" && !!items[n].on);
+  });
+  $("undo").hidden = step !== "trashed";
+  $("go").disabled = step === "pick" && !size;
+  $("go").textContent = { pick: size ? `Move ${gb(size)} to Trash` : "Move to Trash", trashed: "Empty Trash", emptied: "Start again" }[step];
+  $("status").textContent = {
+    pick: size ? "" : "Tick something to clean.",
+    trashed: `${gb(size)} is in the Trash. It still takes up space until you empty it.`,
+    emptied: `${gb(size)} is free. These files can't be put back now.`,
+  }[step];
+}
+$("go").addEventListener("click", () => { step = { pick: "trashed", trashed: "emptied", emptied: "pick" }[step]; draw(); });
+$("undo").addEventListener("click", () => { step = "pick"; draw(); $("go").focus(); });
+draw();
+</script>
+</body>
+</html>
